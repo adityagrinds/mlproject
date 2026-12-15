@@ -1,0 +1,408 @@
+<style>
+    html,
+    body {
+        min-height: 100%;
+        background: #050914 !important;
+    }
+
+    #root {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        background: transparent !important;
+    }
+
+    #astra-space-canvas {
+        position: fixed !important;
+        z-index: 0 !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        opacity: 0.48;
+        pointer-events: none !important;
+    }
+
+    #astra-cursor-glow,
+    #astra-cursor-ring {
+        position: fixed;
+        z-index: 9998;
+        top: 0;
+        left: 0;
+        border-radius: 50%;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(-300px, -300px, 0);
+        transition: opacity 240ms ease;
+        will-change: transform;
+    }
+
+    #astra-cursor-glow {
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, rgba(91, 220, 255, 0.16), rgba(107, 95, 255, 0.07) 34%, transparent 72%);
+        mix-blend-mode: screen;
+    }
+
+    #astra-cursor-ring {
+        width: 24px;
+        height: 24px;
+        border: 1px solid rgba(147, 234, 255, 0.72);
+        box-shadow: 0 0 18px rgba(83, 208, 255, 0.35), inset 0 0 8px rgba(83, 208, 255, 0.14);
+    }
+
+    body.astra-pointer-active #astra-cursor-glow,
+    body.astra-pointer-active #astra-cursor-ring {
+        opacity: 1;
+    }
+
+    body.astra-pointer-down #astra-cursor-ring {
+        border-color: #ffbc79;
+        box-shadow: 0 0 26px rgba(255, 188, 121, 0.75), inset 0 0 10px rgba(255, 188, 121, 0.25);
+    }
+
+    #astra-scene-status {
+        position: fixed;
+        z-index: 9997;
+        right: 1rem;
+        bottom: 1rem;
+        display: none;
+        padding: 0.55rem 0.8rem;
+        border: 1px solid rgba(255, 188, 121, 0.4);
+        border-radius: 0.6rem;
+        color: #ffe0bd;
+        background: rgba(15, 20, 33, 0.92);
+        font: 0.75rem/1.35 Montserrat, sans-serif;
+        pointer-events: none;
+    }
+
+    #astra-scene-status.visible {
+        display: block;
+    }
+
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+        #astra-cursor-glow,
+        #astra-cursor-ring {
+            display: none;
+        }
+    }
+</style>
+
+<script type="module">
+    if (!window.__astraSpaceSceneInitialized) {
+        window.__astraSpaceSceneInitialized = true;
+
+        const status = document.createElement("div");
+        status.id = "astra-scene-status";
+        document.body.appendChild(status);
+
+        const glow = document.createElement("div");
+        glow.id = "astra-cursor-glow";
+        document.body.appendChild(glow);
+
+        const cursorRing = document.createElement("div");
+        cursorRing.id = "astra-cursor-ring";
+        document.body.appendChild(cursorRing);
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const pointer = {
+            x: window.innerWidth * 0.5,
+            y: window.innerHeight * 0.5,
+            currentX: window.innerWidth * 0.5,
+            currentY: window.innerHeight * 0.5,
+            normalizedX: 0,
+            normalizedY: 0
+        };
+
+        function positionCursor(x, y) {
+            glow.style.transform = `translate3d(${x - 110}px, ${y - 110}px, 0)`;
+            cursorRing.style.transform = `translate3d(${x - 12}px, ${y - 12}px, 0)`;
+        }
+
+        window.addEventListener("pointermove", (event) => {
+            pointer.x = event.clientX;
+            pointer.y = event.clientY;
+            pointer.normalizedX = (event.clientX / window.innerWidth) * 2 - 1;
+            pointer.normalizedY = (event.clientY / window.innerHeight) * 2 - 1;
+            document.body.classList.add("astra-pointer-active");
+            if (reducedMotion) {
+                positionCursor(pointer.x, pointer.y);
+            }
+        }, { passive: true });
+
+        window.addEventListener("pointerleave", () => {
+            document.body.classList.remove("astra-pointer-active");
+        });
+
+        window.addEventListener("pointerdown", () => {
+            document.body.classList.add("astra-pointer-down");
+        });
+
+        window.addEventListener("pointerup", () => {
+            document.body.classList.remove("astra-pointer-down");
+        });
+
+        import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js")
+            .then((THREE) => {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(
+                    48,
+                    window.innerWidth / window.innerHeight,
+                    0.1,
+                    180
+                );
+                camera.position.set(0, 0, 24);
+
+                const renderer = new THREE.WebGLRenderer({
+                    alpha: true,
+                    antialias: false,
+                    powerPreference: "low-power"
+                });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setClearColor(0x050914, 0);
+                renderer.outputColorSpace = THREE.SRGBColorSpace;
+                renderer.domElement.id = "astra-space-canvas";
+                document.body.appendChild(renderer.domElement);
+
+                scene.add(new THREE.AmbientLight(0x93b9dc, 1.25));
+                const keyLight = new THREE.DirectionalLight(0xe5f5ff, 2.1);
+                keyLight.position.set(-7, 9, 14);
+                scene.add(keyLight);
+
+                const starsGeometry = new THREE.BufferGeometry();
+                const starPositions = new Float32Array(1900 * 3);
+                for (let index = 0; index < 1900; index += 1) {
+                    starPositions[index * 3] = (Math.random() - 0.5) * 76;
+                    starPositions[index * 3 + 1] = (Math.random() - 0.5) * 52;
+                    starPositions[index * 3 + 2] = (Math.random() - 0.5) * 54 - 12;
+                }
+                starsGeometry.setAttribute(
+                    "position",
+                    new THREE.BufferAttribute(starPositions, 3)
+                );
+                const stars = new THREE.Points(
+                    starsGeometry,
+                    new THREE.PointsMaterial({
+                        color: 0xb9d8ff,
+                        size: 0.075,
+                        transparent: true,
+                        opacity: 0.75,
+                        sizeAttenuation: true,
+                        depthWrite: false
+                    })
+                );
+                scene.add(stars);
+
+                const hazeGeometry = new THREE.BufferGeometry();
+                const hazePositions = new Float32Array(360 * 3);
+                for (let index = 0; index < 360; index += 1) {
+                    hazePositions[index * 3] = (Math.random() - 0.5) * 34;
+                    hazePositions[index * 3 + 1] = (Math.random() - 0.5) * 24;
+                    hazePositions[index * 3 + 2] = -17 - Math.random() * 10;
+                }
+                hazeGeometry.setAttribute(
+                    "position",
+                    new THREE.BufferAttribute(hazePositions, 3)
+                );
+                const nebula = new THREE.Points(
+                    hazeGeometry,
+                    new THREE.PointsMaterial({
+                        color: 0x536fe0,
+                        size: 0.42,
+                        transparent: true,
+                        opacity: 0.16,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    })
+                );
+                scene.add(nebula);
+
+                const earthTexture = new THREE.TextureLoader().load(
+                    "data:image/png;base64,__EARTH_TEXTURE__",
+                    undefined,
+                    undefined,
+                    (error) => console.error("ASTRA Earth texture failed to load.", error)
+                );
+                earthTexture.colorSpace = THREE.SRGBColorSpace;
+                earthTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+                const earthGroup = new THREE.Group();
+                const earth = new THREE.Mesh(
+                    new THREE.SphereGeometry(3.35, 56, 56),
+                    new THREE.MeshStandardMaterial({
+                        map: earthTexture,
+                        roughness: 0.95,
+                        metalness: 0.02
+                    })
+                );
+                earth.rotation.z = -0.18;
+                earthGroup.add(earth);
+
+                const atmosphere = new THREE.Mesh(
+                    new THREE.SphereGeometry(3.47, 48, 48),
+                    new THREE.MeshBasicMaterial({
+                        color: 0x4ab7ff,
+                        transparent: true,
+                        opacity: 0.12,
+                        side: THREE.BackSide,
+                        blending: THREE.AdditiveBlending
+                    })
+                );
+                earthGroup.add(atmosphere);
+                earthGroup.position.set(9.4, 4.7, -5.5);
+                scene.add(earthGroup);
+
+                const moon = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.72, 32, 32),
+                    new THREE.MeshStandardMaterial({
+                        color: 0xc2c9d8,
+                        roughness: 1,
+                        metalness: 0.04
+                    })
+                );
+                moon.position.set(5.5, 2.8, -4.5);
+                scene.add(moon);
+
+                const saturnGroup = new THREE.Group();
+                const saturn = new THREE.Mesh(
+                    new THREE.SphereGeometry(1.65, 40, 40),
+                    new THREE.MeshStandardMaterial({
+                        color: 0xb19acb,
+                        emissive: 0x221936,
+                        roughness: 0.85
+                    })
+                );
+                const saturnRing = new THREE.Mesh(
+                    new THREE.TorusGeometry(2.42, 0.13, 8, 96),
+                    new THREE.MeshStandardMaterial({
+                        color: 0x8e88ce,
+                        emissive: 0x24245f,
+                        roughness: 0.65,
+                        metalness: 0.16
+                    })
+                );
+                saturnRing.rotation.x = Math.PI * 0.42;
+                saturnGroup.add(saturn, saturnRing);
+                saturnGroup.position.set(-10.2, -4.9, -8);
+                scene.add(saturnGroup);
+
+                const station = new THREE.Group();
+                const stationMetal = new THREE.MeshStandardMaterial({
+                    color: 0xadc4d7,
+                    metalness: 0.72,
+                    roughness: 0.32
+                });
+                const solarPanel = new THREE.MeshStandardMaterial({
+                    color: 0x2d83c7,
+                    emissive: 0x0b376c,
+                    metalness: 0.45,
+                    roughness: 0.38
+                });
+                const stationCore = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.8, 0.55, 0.55),
+                    stationMetal
+                );
+                station.add(stationCore);
+                for (const direction of [-1, 1]) {
+                    const beam = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.62, 0.07, 0.07),
+                        stationMetal
+                    );
+                    beam.position.x = direction * 0.7;
+                    station.add(beam);
+
+                    const panel = new THREE.Mesh(
+                        new THREE.BoxGeometry(1.8, 0.08, 0.82),
+                        solarPanel
+                    );
+                    panel.position.x = direction * 1.9;
+                    station.add(panel);
+                }
+                const antenna = new THREE.Mesh(
+                    new THREE.ConeGeometry(0.22, 0.48, 12),
+                    stationMetal
+                );
+                antenna.position.set(0, 0.48, 0);
+                antenna.rotation.z = Math.PI;
+                station.add(antenna);
+                station.scale.setScalar(0.82);
+                station.position.set(-9.8, 2.4, -3.2);
+                scene.add(station);
+
+                const asteroidMaterials = [
+                    new THREE.MeshStandardMaterial({ color: 0x837d86, roughness: 1 }),
+                    new THREE.MeshStandardMaterial({ color: 0x706f7e, roughness: 1 }),
+                    new THREE.MeshStandardMaterial({ color: 0x98909a, roughness: 1 })
+                ];
+                const asteroids = [];
+                for (let index = 0; index < 9; index += 1) {
+                    const size = 0.16 + Math.random() * 0.32;
+                    const rock = new THREE.Mesh(
+                        new THREE.IcosahedronGeometry(size, 1),
+                        asteroidMaterials[index % asteroidMaterials.length]
+                    );
+                    rock.position.set(
+                        (Math.random() - 0.5) * 28,
+                        (Math.random() - 0.5) * 18,
+                        -1 - Math.random() * 12
+                    );
+                    rock.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+                    rock.userData.phase = Math.random() * Math.PI * 2;
+                    rock.userData.drift = 0.08 + Math.random() * 0.18;
+                    scene.add(rock);
+                    asteroids.push(rock);
+                }
+
+                const clock = new THREE.Clock();
+                function animate() {
+                    const time = clock.getElapsedTime();
+                    earth.rotation.y = time * 0.055;
+                    earthGroup.position.y = 4.7 + Math.sin(time * 0.22) * 0.18;
+                    moon.position.x = 5.5 + Math.sin(time * 0.12) * 0.35;
+                    saturnGroup.rotation.y = time * 0.07;
+                    saturnGroup.position.y = -4.9 + Math.sin(time * 0.17) * 0.22;
+                    station.rotation.x = Math.sin(time * 0.19) * 0.12;
+                    station.rotation.y = time * 0.09;
+                    station.position.y = 2.4 + Math.sin(time * 0.28) * 0.24;
+                    stars.rotation.y = time * 0.002 + pointer.normalizedX * 0.018;
+                    nebula.rotation.z = time * 0.003;
+
+                    for (const rock of asteroids) {
+                        rock.rotation.x += 0.0015;
+                        rock.rotation.y += 0.002;
+                        rock.position.y += Math.sin(time * rock.userData.drift + rock.userData.phase) * 0.0018;
+                    }
+
+                    pointer.currentX += (pointer.x - pointer.currentX) * 0.12;
+                    pointer.currentY += (pointer.y - pointer.currentY) * 0.12;
+                    positionCursor(pointer.currentX, pointer.currentY);
+                    camera.position.x += (pointer.normalizedX * 0.42 - camera.position.x) * 0.018;
+                    camera.position.y += (-pointer.normalizedY * 0.28 - camera.position.y) * 0.018;
+                    camera.lookAt(0, 0, 0);
+                    renderer.render(scene, camera);
+                }
+
+                function resizeScene() {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                    if (reducedMotion) {
+                        renderer.render(scene, camera);
+                    }
+                }
+
+                window.addEventListener("resize", resizeScene, { passive: true });
+                if (reducedMotion) {
+                    renderer.render(scene, camera);
+                } else {
+                    renderer.setAnimationLoop(animate);
+                }
+            })
+            .catch((error) => {
+                console.error("ASTRA Three.js scene failed to initialize.", error);
+                status.textContent = "3D background unavailable. Check network access and WebGL support.";
+                status.classList.add("visible");
+            });
+    }
+</script>

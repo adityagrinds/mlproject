@@ -1,0 +1,847 @@
+<link rel="icon" type="image/png" href="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202005_3346cc4d-ec3b-44ab-825c-b18e49f5021a.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Prata&family=Poppins:wght@500;600&display=swap');
+
+:root {
+    --dw: 1353;
+    --dh: 1163;
+    --gutter: 25;
+    --u: max(min(.72px, calc(100vh / 700)), min(calc(100vw / 1353), calc(100vh / 1163)));
+    --dh-px: calc(1163 * var(--u));
+    --vshift: calc(max(0px, (100vh - var(--dh-px))) * .42);
+    --ink: #fff;
+    --cyan: #79dce8;
+    --cyan-logo: #5fd0e1;
+    --rule: rgba(255,255,255,.23);
+    --btn-ink: #071227;
+    --font-serif: 'Prata', Georgia, serif;
+    --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-logo: 'Poppins', sans-serif;
+    color-scheme: dark;
+}
+
+@supports (height: 100dvh) {
+    :root {
+        --u: max(min(.72px, calc(100dvh / 700)), min(calc(100vw / 1353), calc(100dvh / 1163)));
+        --vshift: calc(max(0px, (100dvh - var(--dh-px))) * .42);
+    }
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    background: #04101f;
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+    overflow: hidden;
+}
+
+#root {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    background: #04101f !important;
+}
+
+.stApp {
+    position: static !important;
+    background: transparent !important;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: transparent !important;
+}
+
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+footer,
+#MainMenu,
+.stAppDeployButton,
+.block-container > div:first-child > div:first-child > div:first-child:empty {
+    display: none !important;
+}
+
+.block-container {
+    max-width: none !important;
+    padding: 0 !important;
+}
+
+#neo-landing,
+#neo-landing *,
+#neo-landing *::before,
+#neo-landing *::after {
+    box-sizing: border-box;
+}
+
+#neo-landing .stage {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #04101f;
+}
+
+#neo-landing .sky {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image: url("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#neo-landing .sky::after {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(2, 9, 20, .34), rgba(2, 9, 20, .16) 38%, rgba(2, 9, 20, .56)),
+        radial-gradient(ellipse at 50% 46%, transparent 16%, rgba(2, 8, 18, .24) 100%);
+    content: "";
+    pointer-events: none;
+}
+
+#neo-landing .sky video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .22s linear;
+}
+
+#neo-landing .sky video.is-active {
+    opacity: 1;
+}
+
+#neo-landing .ui {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+}
+
+#neo-landing .navbar {
+    position: absolute;
+    z-index: 6;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(88 * var(--u));
+}
+
+#neo-landing .navbar::after {
+    position: absolute;
+    top: calc(86 * var(--u));
+    left: calc(25 * var(--u));
+    right: calc(49 * var(--u));
+    height: calc(2 * var(--u));
+    background: var(--rule);
+    content: "";
+}
+
+#neo-landing .navrow {
+    position: absolute;
+    top: 0;
+    left: calc(25 * var(--u));
+    right: calc(49 * var(--u));
+    display: flex;
+    height: calc(86 * var(--u));
+    align-items: center;
+    justify-content: space-between;
+}
+
+#neo-landing .logo {
+    position: relative;
+    top: calc(-1 * var(--u));
+    color: #fff;
+    font-family: var(--font-logo);
+    font-size: calc(18.4 * var(--u));
+    font-weight: 600;
+    letter-spacing: calc(-.15 * var(--u));
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#neo-landing .logo i {
+    color: var(--cyan-logo);
+    font-style: normal;
+}
+
+#neo-landing .links {
+    display: flex;
+    align-items: center;
+}
+
+#neo-landing .links a {
+    position: relative;
+    display: flex;
+    height: calc(86 * var(--u));
+    align-items: center;
+    padding: 0 calc(17.5 * var(--u));
+    color: #fff;
+    font-size: calc(18.4 * var(--u));
+    font-weight: 400;
+    letter-spacing: calc(-1 * var(--u));
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#neo-landing .links a[aria-current="page"]::after {
+    position: absolute;
+    top: calc(83.5 * var(--u));
+    right: 0;
+    left: 0;
+    height: calc(4 * var(--u));
+    border-radius: calc(1 * var(--u));
+    background: var(--cyan);
+    content: "";
+}
+
+#neo-landing .links a:nth-child(2) { margin-left: calc(24 * var(--u)); }
+#neo-landing .links a:nth-child(3) { margin-left: calc(26 * var(--u)); }
+#neo-landing .links a.enroll {
+    display: flex;
+    width: calc(126 * var(--u));
+    height: calc(38 * var(--u));
+    align-items: center;
+    justify-content: center;
+    margin-left: calc(28.5 * var(--u));
+    padding-top: calc(2 * var(--u));
+    border-radius: calc(19 * var(--u));
+    background: linear-gradient(180deg, #fff 0%, #d8ecfe 9%, #dceefe 72%, #f4f9ff 100%);
+    box-shadow: 0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(255,255,255,.22),
+        inset 0 0 0 calc(1.5 * var(--u)) rgba(255,255,255,.92);
+    color: var(--btn-ink);
+    font-size: calc(16 * var(--u));
+    font-weight: 600;
+    letter-spacing: calc(-.4 * var(--u));
+}
+
+#neo-landing .links a.enroll::after { content: none; }
+
+#neo-landing .burger {
+    display: none;
+    width: calc(46 * var(--u));
+    height: calc(46 * var(--u));
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(6 * var(--u));
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+#neo-landing .burger span {
+    display: block;
+    width: calc(24 * var(--u));
+    height: calc(2 * var(--u));
+    border-radius: calc(2 * var(--u));
+    background: #fff;
+    transition: transform .28s cubic-bezier(.4,0,.2,1), opacity .18s linear;
+}
+
+#neo-landing .navrow[data-open="true"] .burger span:nth-child(1) {
+    transform: translateY(calc(8 * var(--u))) rotate(45deg);
+}
+
+#neo-landing .navrow[data-open="true"] .burger span:nth-child(2) { opacity: 0; }
+
+#neo-landing .navrow[data-open="true"] .burger span:nth-child(3) {
+    transform: translateY(calc(-8 * var(--u))) rotate(-45deg);
+}
+
+#neo-landing .copy {
+    position: absolute;
+    inset: 0;
+    transform: translateY(var(--vshift));
+    pointer-events: none;
+}
+
+#neo-landing .col {
+    position: absolute;
+    right: calc(var(--gutter) * var(--u));
+    left: 0;
+    text-align: center;
+}
+
+#neo-landing .eyebrow {
+    top: calc(188.8 * var(--u));
+    color: #fff;
+    font-size: calc(22 * var(--u));
+    font-weight: 600;
+    letter-spacing: calc(4 * var(--u));
+    line-height: 1;
+    text-indent: calc(4 * var(--u));
+}
+
+#neo-landing .eyebrow span {
+    color: var(--cyan);
+    font-weight: 500;
+}
+
+#neo-landing .title {
+    top: calc(268 * var(--u));
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: calc(112.4 * var(--u));
+    font-weight: 400;
+    letter-spacing: calc(2 * var(--u));
+    line-height: 1;
+    text-indent: calc(2 * var(--u));
+}
+
+#neo-landing .ent-mask {
+    display: block;
+    overflow: hidden;
+}
+
+#neo-landing .ent-line {
+    display: block;
+}
+
+#neo-landing .title .ent-line.title-in {
+    animation: title-arrive .66s cubic-bezier(.22,1,.36,1) both;
+}
+
+#neo-landing .rule {
+    top: calc(405.5 * var(--u));
+    height: calc(5 * var(--u));
+    padding-right: calc(2 * var(--u));
+    font-size: 0;
+    line-height: 0;
+}
+
+#neo-landing .rule span {
+    display: inline-block;
+    width: calc(100 * var(--u));
+    height: 100%;
+    border-radius: calc(2.5 * var(--u));
+    background: var(--cyan);
+    vertical-align: top;
+}
+
+#neo-landing .lede {
+    top: calc(433.2 * var(--u));
+    margin: 0;
+    color: rgba(255,255,255,.95);
+    font-size: calc(18.36 * var(--u));
+    font-weight: 400;
+    line-height: calc(30 * var(--u));
+}
+
+#neo-landing .cta {
+    top: calc(597 * var(--u));
+    height: calc(66 * var(--u));
+    isolation: isolate;
+}
+
+#neo-landing .cta-start {
+    display: inline-flex;
+    width: calc(216 * var(--u));
+    height: calc(66 * var(--u));
+    align-items: center;
+    justify-content: center;
+    padding-top: calc(2 * var(--u));
+    border-radius: calc(33 * var(--u));
+    background: linear-gradient(180deg, #fff 0%, #d6e8f8 4%, #d9ecfe 72%, #fff 100%);
+    box-shadow: 0 calc(10 * var(--u)) calc(18 * var(--u)) calc(-8 * var(--u)) rgba(255,255,255,.5),
+        0 0 calc(26 * var(--u)) rgba(255,255,255,.18),
+        inset 0 0 0 calc(2 * var(--u)) rgba(255,255,255,.9);
+    color: var(--btn-ink);
+    font-size: calc(17 * var(--u));
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    pointer-events: auto;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#neo-landing .cta-start:hover {
+    transform: translateY(calc(-2 * var(--u)));
+    box-shadow: 0 calc(13 * var(--u)) calc(24 * var(--u)) calc(-7 * var(--u)) rgba(255,255,255,.62),
+        0 0 calc(30 * var(--u)) rgba(255,255,255,.25),
+        inset 0 0 0 calc(2 * var(--u)) rgba(255,255,255,.95);
+}
+
+#neo-landing .label {
+    position: absolute;
+    top: calc(33 * var(--u));
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: calc(17.8 * var(--u));
+    font-weight: 400;
+    letter-spacing: calc(4.6 * var(--u));
+    line-height: 1;
+    white-space: nowrap;
+}
+
+#neo-landing .label-l { left: calc(111 * var(--u)); }
+#neo-landing .label-r { right: calc(104 * var(--u)); }
+
+#neo-landing .planet {
+    position: absolute;
+    z-index: -1;
+    top: calc(-40 * var(--u));
+    width: calc(143 * var(--u));
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    line-height: 0;
+    pointer-events: auto;
+    transition: transform .45s cubic-bezier(.22,1,.36,1);
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+#neo-landing .planet-l {
+    left: calc(-69.5 * var(--u));
+    top: calc(-38.3 * var(--u));
+}
+
+#neo-landing .planet-r {
+    right: calc(-64.7 * var(--u));
+    top: calc(-40.6 * var(--u));
+}
+
+#neo-landing .planet img {
+    display: none;
+    width: 100%;
+    height: auto;
+}
+
+#neo-landing .planet img.is-shown { display: block; }
+#neo-landing .planet:hover { transform: scale(1.045); }
+#neo-landing .planet:active { transform: scale(.99); }
+
+#neo-landing .scroll {
+    position: absolute;
+    z-index: 4;
+    bottom: calc(68 * var(--u));
+    left: 50%;
+    display: flex;
+    width: calc(96 * var(--u));
+    height: calc(96 * var(--u));
+    align-items: center;
+    justify-content: center;
+    margin-left: calc((-48 - (var(--gutter) / 2)) * var(--u));
+    border: 0;
+    border-radius: 50%;
+    background: rgba(24,30,42,.7);
+    -webkit-backdrop-filter: blur(calc(6 * var(--u)));
+    backdrop-filter: blur(calc(6 * var(--u)));
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+#neo-landing .scroll:hover {
+    transform: translateY(calc(3 * var(--u)));
+    background: rgba(37,54,76,.82);
+}
+
+#neo-landing .scroll svg {
+    display: block;
+    width: calc(20 * var(--u));
+    height: calc(25 * var(--u));
+}
+
+#neo-landing :focus-visible {
+    outline: calc(2 * var(--u)) solid var(--cyan);
+    outline-offset: calc(4 * var(--u));
+}
+
+@keyframes title-arrive {
+    from { opacity: 0; transform: translateY(105%); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #neo-landing .sky video { display: none; }
+    #neo-landing .planet,
+    #neo-landing .cta-start,
+    #neo-landing .scroll { transition: none; }
+    #neo-landing .planet:hover,
+    #neo-landing .planet:active,
+    #neo-landing .cta-start:hover,
+    #neo-landing .scroll:hover { transform: none; }
+    #neo-landing .title .ent-line.title-in { animation: none; }
+}
+
+@media (max-width: 1030px), (max-height: 620px) {
+    #neo-landing .navrow {
+        left: calc(25 * var(--u));
+        right: calc(25 * var(--u));
+    }
+
+    #neo-landing .navbar::after {
+        right: calc(25 * var(--u));
+    }
+
+    #neo-landing .burger {
+        display: flex;
+    }
+
+    #neo-landing .links {
+        position: absolute;
+        z-index: 5;
+        top: calc(96 * var(--u));
+        right: 0;
+        display: flex;
+        width: min(calc(324 * var(--u)), calc(100vw - 50 * var(--u)));
+        flex-direction: column;
+        align-items: stretch;
+        padding: calc(12 * var(--u));
+        border: calc(1 * var(--u)) solid rgba(255,255,255,.14);
+        border-radius: calc(20 * var(--u));
+        background: rgba(9,21,42,.88);
+        box-shadow: 0 calc(18 * var(--u)) calc(44 * var(--u)) rgba(2,8,20,.55);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(calc(-10 * var(--u)));
+        transition: opacity .24s ease, transform .28s cubic-bezier(.4,0,.2,1), visibility .28s;
+        -webkit-backdrop-filter: blur(calc(18 * var(--u)));
+        backdrop-filter: blur(calc(18 * var(--u)));
+    }
+
+    #neo-landing .navrow[data-open="true"] .links {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    #neo-landing .links a:nth-child(n) {
+        height: auto;
+        justify-content: flex-start;
+        margin-left: 0;
+        padding: calc(14 * var(--u)) calc(16 * var(--u));
+        font-size: calc(19 * var(--u));
+        letter-spacing: calc(-.6 * var(--u));
+    }
+
+    #neo-landing .links a + a {
+        border-top: calc(1 * var(--u)) solid rgba(255,255,255,.08);
+    }
+
+    #neo-landing .links a[aria-current="page"]::after {
+        top: auto;
+        right: auto;
+        bottom: calc(9 * var(--u));
+        left: calc(16 * var(--u));
+        width: calc(26 * var(--u));
+        height: calc(3 * var(--u));
+    }
+
+    #neo-landing .links a.enroll {
+        width: 100%;
+        height: calc(46 * var(--u));
+        justify-content: center;
+        margin: calc(14 * var(--u)) 0 calc(2 * var(--u));
+        padding-top: calc(2 * var(--u));
+        border-top: 0;
+        border-radius: calc(23 * var(--u));
+        font-size: calc(18 * var(--u));
+    }
+}
+
+@media (min-width: 580px) and (max-width: 1030px) and (min-height: 621px) {
+    :root {
+        --gutter: 0;
+        --u: min(max(min(.85px, calc(100vh / 780)), min(calc(100vw / 900), calc(100vh / 1163))), 1.15px);
+        --dh-px: calc(1120 * var(--u));
+        --vshift: calc(max(0px, (100vh - var(--dh-px))) * .38);
+    }
+
+    #neo-landing .navbar::after { left: calc(25 * var(--u)); }
+    #neo-landing .lede br { display: none; }
+    #neo-landing .lede {
+        max-width: calc(620 * var(--u));
+        margin-right: auto;
+        margin-left: auto;
+        text-wrap: pretty;
+    }
+    #neo-landing .label-r { right: calc(116 * var(--u)); }
+}
+
+@supports (height: 100dvh) {
+    @media (min-width: 580px) and (max-width: 1030px) and (min-height: 621px) {
+        :root {
+            --u: min(max(min(.85px, calc(100dvh / 780)), min(calc(100vw / 900), calc(100dvh / 1163))), 1.15px);
+            --vshift: calc(max(0px, (100dvh - var(--dh-px))) * .38);
+        }
+    }
+}
+
+@media (max-width: 579px), (max-height: 620px) {
+    :root {
+        --gutter: 0;
+        --u: max(min(.92px, calc(100vh / 620)), min(calc(100vw / 430), calc(100vh / 880)));
+        --dh-px: calc(880 * var(--u));
+        --vshift: calc(max(0px, (100vh - var(--dh-px))) * .34);
+    }
+
+    #neo-landing .stage {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    #neo-landing .navbar { height: calc(76 * var(--u)); }
+    #neo-landing .navbar::after {
+        top: calc(74 * var(--u));
+        right: calc(24 * var(--u));
+        left: calc(24 * var(--u));
+    }
+    #neo-landing .navrow {
+        right: calc(24 * var(--u));
+        left: calc(24 * var(--u));
+        height: calc(74 * var(--u));
+    }
+    #neo-landing .links { top: calc(84 * var(--u)); }
+    #neo-landing .copy {
+        top: calc(76 * var(--u));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: calc(56 * var(--u)) calc(26 * var(--u)) 0;
+        transform: none;
+    }
+    #neo-landing .col {
+        position: static;
+        width: 100%;
+        right: auto;
+    }
+    #neo-landing .eyebrow {
+        font-size: calc(16 * var(--u));
+        letter-spacing: calc(3.2 * var(--u));
+        text-indent: calc(3.2 * var(--u));
+    }
+    #neo-landing .title {
+        margin: calc(15 * var(--u)) 0 0;
+        font-size: calc(72 * var(--u));
+    }
+    #neo-landing .rule {
+        height: calc(5 * var(--u));
+        margin-top: calc(20 * var(--u));
+        padding-right: 0;
+    }
+    #neo-landing .rule span { width: calc(84 * var(--u)); }
+    #neo-landing .lede {
+        max-width: calc(400 * var(--u));
+        margin-top: calc(19 * var(--u));
+        font-size: calc(15.5 * var(--u));
+        line-height: calc(26 * var(--u));
+        text-wrap: balance;
+    }
+    #neo-landing .lede br { display: none; }
+    #neo-landing .cta {
+        position: relative;
+        top: auto;
+        height: calc(60 * var(--u));
+        margin-top: calc(32 * var(--u));
+    }
+    #neo-landing .cta-start {
+        width: calc(190 * var(--u));
+        height: calc(60 * var(--u));
+        border-radius: calc(30 * var(--u));
+    }
+    #neo-landing .label {
+        top: 50%;
+        font-size: calc(14 * var(--u));
+        letter-spacing: calc(2.5 * var(--u));
+        transform: translateY(-50%);
+    }
+    #neo-landing .label-l { left: calc(45 * var(--u)); }
+    #neo-landing .label-r { right: calc(48 * var(--u)); }
+    #neo-landing .planet {
+        top: calc(-24 * var(--u));
+        width: calc(115 * var(--u));
+    }
+    #neo-landing .planet-l { left: calc(-58 * var(--u)); }
+    #neo-landing .planet-r { right: calc(-54 * var(--u)); }
+    #neo-landing .scroll { display: none; }
+}
+
+@supports (height: 100dvh) {
+    @media (max-width: 579px), (max-height: 620px) {
+        :root {
+            --u: max(min(.92px, calc(100dvh / 620)), min(calc(100vw / 430), calc(100dvh / 880)));
+            --vshift: calc(max(0px, (100dvh - var(--dh-px))) * .34);
+        }
+    }
+}
+</style>
+
+<div id="neo-landing">
+    <div class="stage">
+        <div class="sky" aria-hidden="true">
+            <video class="is-active" data-planet="earth" autoplay muted loop playsinline preload="auto"
+                poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_508c64b8-a31e-4290-bdfc-1187df70e0a6.png"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_3ffb4889-c520-432d-8458-038009eb40df.mp4"></video>
+            <video data-planet="venus" muted loop playsinline preload="none"
+                poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_cf55d1d8-7b59-4a64-80da-d72052ae974e.png"
+                data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_b211cd74-013b-4dd3-bfd0-64491d8696fa.mp4"></video>
+            <video data-planet="mars" muted loop playsinline preload="none"
+                poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202133_0ba6de7c-285d-43dc-b7ab-8c54c73707cb.png"
+                data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202422_51eae59a-2459-4c84-907c-cc5edfe5fea7.mp4"></video>
+        </div>
+
+        <div class="ui">
+            <header class="navbar">
+                <div class="navrow">
+                    <a class="logo" href="?view=landing" aria-label="Near-Earth Object Observatory home">neo<i>scope</i></a>
+                    <nav class="links" id="site-nav" aria-label="Main navigation">
+                        <a href="?view=dashboard" aria-current="page">Mission</a>
+                        <a href="?view=dashboard">Object catalog</a>
+                        <a href="?view=dashboard">About</a>
+                        <a class="enroll" href="?view=dashboard">Get started</a>
+                    </nav>
+                    <button class="burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="copy">
+                <div class="col eyebrow">
+                    <span class="ent-mask"><span class="ent-line">NEAR-EARTH OBJECT OBSERVATORY</span></span>
+                    <span id="planet-context">EARTH / ORBITAL VIEW</span>
+                </div>
+                <h1 class="col title"><span class="ent-mask"><span class="ent-line" id="planet-title">EARTH</span></span></h1>
+                <div class="col rule"><span></span></div>
+                <p class="col lede">Explore near-Earth objects, inspect their orbital measurements, and understand what informed each model classification. <br> Start with the catalog and see our orbital neighborhood more clearly.</p>
+                <div class="col cta">
+                    <button class="planet planet-l" type="button" data-slot="left" aria-label="Feature Venus">
+                        <img data-planet="earth" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202005_3346cc4d-ec3b-44ab-825c-b18e49f5021a.png">
+                        <img class="is-shown" data-planet="venus" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202012_640b239a-d08a-4200-adb2-741bbe129ac8.png">
+                        <img data-planet="mars" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202018_3d559490-f613-4ed7-a3bb-3b7e9fc90fb8.png">
+                    </button>
+                    <button class="planet planet-r" type="button" data-slot="right" aria-label="Feature Mars">
+                        <img data-planet="earth" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202005_3346cc4d-ec3b-44ab-825c-b18e49f5021a.png">
+                        <img data-planet="venus" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202012_640b239a-d08a-4200-adb2-741bbe129ac8.png">
+                        <img class="is-shown" data-planet="mars" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_202018_3d559490-f613-4ed7-a3bb-3b7e9fc90fb8.png">
+                    </button>
+                    <a class="cta-start" href="?view=dashboard">GET STARTED</a>
+                    <span class="label label-l">VENUS</span>
+                    <span class="label label-r">MARS</span>
+                </div>
+            </main>
+        </div>
+
+        <a class="scroll" href="?view=dashboard" aria-label="Open the near-Earth object catalog">
+            <svg viewBox="0 0 26 33" fill="none" aria-hidden="true">
+                <path d="M13 1.5 V31.5 M1.9 20.4 L13 31.5 L24.1 20.4" stroke="#ffffff"
+                    stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+            </svg>
+        </a>
+    </div>
+</div>
+
+<script>
+(() => {
+    const root = document.getElementById("neo-landing");
+    if (!root || root.dataset.initialized === "true") return;
+    root.dataset.initialized = "true";
+
+    const order = ["earth", "venus", "mars"];
+    const videos = Array.from(root.querySelectorAll(".sky video"));
+    const title = root.querySelector("#planet-title");
+    const context = root.querySelector("#planet-context");
+    const sky = root.querySelector(".sky");
+    const navrow = root.querySelector(".navrow");
+    const burger = root.querySelector(".burger");
+
+    function closeNavigation() {
+        navrow.dataset.open = "false";
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Open navigation");
+    }
+
+    function selectPlanet(name) {
+        const index = order.indexOf(name);
+        if (index < 0) return;
+
+        title.textContent = name.toUpperCase();
+        context.textContent = `${name.toUpperCase()} / ORBITAL VIEW`;
+        title.classList.remove("title-in");
+        void title.offsetWidth;
+        title.classList.add("title-in");
+
+        const left = order[(index + 1) % order.length];
+        const right = order[(index + order.length - 1) % order.length];
+
+        root.querySelectorAll(".planet").forEach((button) => {
+            const planet = button.dataset.slot === "left" ? left : right;
+            button.setAttribute("aria-label", `Feature ${planet}`);
+            button.querySelectorAll("img").forEach((image) => {
+                image.classList.toggle("is-shown", image.dataset.planet === planet);
+            });
+        });
+
+        root.querySelector(".label-l").textContent = left.toUpperCase();
+        root.querySelector(".label-r").textContent = right.toUpperCase();
+
+        const still = root.querySelector(`video[data-planet="${name}"]`).poster;
+        sky.style.backgroundImage = `url("${still}")`;
+
+        videos.forEach((video) => {
+            const active = video.dataset.planet === name;
+            video.classList.toggle("is-active", active);
+            if (!active) {
+                video.pause();
+                return;
+            }
+
+            if (!video.getAttribute("src")) {
+                video.setAttribute("src", video.dataset.src);
+            }
+            video.play().catch((error) => {
+                video.dataset.playback = "poster";
+                if (error.name !== "AbortError") {
+                    console.warn(`Unable to play the ${name} background clip; showing its poster.`, error);
+                }
+            });
+        });
+    }
+
+    root.querySelectorAll(".planet").forEach((button) => {
+        button.addEventListener("click", () => {
+            const selected = button.querySelector(".is-shown");
+            if (selected) selectPlanet(selected.dataset.planet);
+        });
+    });
+
+    burger.addEventListener("click", () => {
+        const open = navrow.dataset.open !== "true";
+        navrow.dataset.open = String(open);
+        burger.setAttribute("aria-expanded", String(open));
+        burger.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    });
+
+    root.querySelectorAll(".links a").forEach((link) => {
+        link.addEventListener("click", closeNavigation);
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeNavigation();
+    });
+
+    selectPlanet("earth");
+    requestAnimationFrame(() => title.classList.add("title-in"));
+})();
+</script>
